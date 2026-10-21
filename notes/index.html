@@ -30,7 +30,7 @@ html.inverted.contrast{
 }
 html{background:var(--bg)}
 body{
-  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;
 }
 a{color:var(--brass);text-underline-offset:.15em}a:visited{color:var(--ringing)}
 h1{
@@ -39,6 +39,7 @@ h1{
 h1 .dot{font-style:normal;color:var(--ink-dim)}
 h1 span{color:var(--ink-dim);font-weight:400;font-size:.55em;letter-spacing:.2em;margin-left:.6em;vertical-align:middle}
 p.st{margin-top:0;color:var(--ink-dim);font-style:italic}
+nav a{white-space:nowrap}
 nav{font-family:var(--mono);font-size:.8em;letter-spacing:.04em;color:var(--ink-dim);margin-bottom:1.5em}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:.85em;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:.4em 1.4em;justify-content:space-between}
 button.ci{
@@ -60,7 +61,7 @@ button.ci:hover{border-color:var(--ink-dim)}
 .post h2 a:hover{color:var(--brass)}
 .post .dek{color:var(--ink-dim);font-size:.92em;margin:.45em 0 0;max-width:62ch;line-height:1.5}
 
-@media screen and (max-width:1080px){button.ci{position:absolute}}
+@media screen and (max-width:1080px){button.ci{position:static;display:inline-block;margin:0 .5em .8em 0}}
 @media screen and (max-width:500px){
   h1{font-size:1.5em;letter-spacing:.08em}
   h1 span{display:block;margin:.3em 0 0}

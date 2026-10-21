@@ -53,7 +53,7 @@ html.inverted.contrast{
 html{background:var(--bg);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
-  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;
 }
 a{color:var(--brass);text-underline-offset:.15em}a:visited{color:var(--ringing)}
 h1{
@@ -64,6 +64,7 @@ h1 span{color:var(--ink-dim);font-weight:400;font-size:.55em;letter-spacing:.2em
 p.st{margin-top:0;color:var(--ink-dim);font-style:italic}
 .premise{color:var(--ink-dim);font-size:1.02em;max-width:64ch;margin:1.2em 0 0;line-height:1.55}
 .premise b{color:var(--ink);font-weight:600}
+nav a{white-space:nowrap}
 nav{font-family:var(--mono);font-size:.8em;letter-spacing:.04em;color:var(--ink-dim);margin-bottom:1.5em}
 .toc{font-family:var(--mono);font-size:.78em;margin:1.4em 0 0;padding:.6em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4em 1em;color:var(--ink-dim)}
 .toc a{color:var(--brass);text-decoration:none}
@@ -130,7 +131,7 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
 .callout-alert{border-left-color:var(--alert)}
 .callout h4{font-family:var(--mono);margin:0 0 .5em;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 
-@media screen and (max-width:1080px){button.ci{position:absolute}}
+@media screen and (max-width:1080px){button.ci{position:static;display:inline-block;margin:0 .5em .8em 0}}
 @media (max-width:560px){
   .line{flex-wrap:wrap;gap:.15rem .6rem}
   .nm{flex-basis:100%}

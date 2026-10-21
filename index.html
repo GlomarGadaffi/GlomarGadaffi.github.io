@@ -61,7 +61,7 @@ html.inverted.contrast{
 }
 html{background:var(--bg)}
 body{
-  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;
+  font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:15px;margin:2em auto;max-width:800px;padding:1em;line-height:1.55;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;
 }
 a{color:var(--brass);text-underline-offset:.15em}a:visited{color:var(--ringing)}
 h1{
@@ -85,6 +85,7 @@ b{color:var(--ink)}
 code,pre{font-family:var(--mono);font-size:.9em}
 pre{overflow-x:auto;padding:.7em .9em;background:var(--face);border:1px solid var(--line);border-left:3px solid #ccc;border-radius:2px}
 pre code{color:var(--ink)}
+nav a{white-space:nowrap}
 nav{font-family:var(--mono);font-size:.8em;letter-spacing:.04em;color:var(--ink-dim);margin-bottom:1.5em}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:.85em;color:var(--ink-dim)}
 button.ci{
@@ -111,7 +112,7 @@ a.row:hover .name,a.row:focus-visible .name{color:var(--brass)}
 .flag b{font-weight:600;color:var(--brass)}
 .flag.paused b{color:var(--alert)}
 
-@media screen and (max-width:1080px){button.ci{position:absolute}}
+@media screen and (max-width:1080px){button.ci{position:static;display:inline-block;margin:0 .5em .8em 0}}
 @media (max-width:620px){h2 .blurb{display:none}}
 @media (max-width:560px){
   a.row{grid-template-columns:1fr;gap:.25rem;padding:.65rem .45rem}
