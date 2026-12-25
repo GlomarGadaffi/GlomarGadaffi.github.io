@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>the work, in order · glomar notes</title>
 <meta name="description" content="About two dozen repos, grouped by what they do: a phone system, radio listening tools, radio probing tools, private comms, and the pieces around them.">
 <meta property="og:title" content="the work, in order">
@@ -36,19 +36,9 @@
 </script>
 <meta property="og:type" content="article">
 <style>
-/* Layout and type borrowed from the Switchboard design system; the palette stays plain. */
 :root{
-  --bg:#fefefe;--face:#f4f4f4;--face-raised:#f0f0f0;--ink:#454545;--ink-dim:#777;--brass:#07a;--brass-hi:#07a;--brass-lo:#999;--line:#ddd;--alert:#c0392b;--ringing:#941352;
-  --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas","Liberation Mono",monospace;--sans:"Open Sans",Arial,sans-serif;
-}
-html.inverted{
-  --bg:#000;--face:#111;--face-raised:#000;--ink:#d9d9d9;--ink-dim:#999;--brass:#00a2e7;--brass-hi:#00a2e7;--brass-lo:#555;--line:#333;--alert:#d24637;--ringing:#ca1a70;
-}
-html.contrast{
-  --ink:#050505;--ink-dim:#333;--brass:#03f;--brass-hi:#03f;--line:#bbb;--alert:#800;
-}
-html.inverted.contrast{
-  --ink:#fff;--ink-dim:#ccc;--brass:#44c7ff;--brass-hi:#44c7ff;--line:#666;--alert:#db695d;
+  --bg:#cfe3ef;--face:#fff;--face-raised:#fff;--ink:#152238;--ink-dim:#4b5b72;--brass:#152238;--brass-hi:#152238;--brass-lo:#4b5b72;--line:#b4c9d7;--alert:#a32113;--ringing:#152238;
+  --mono:ui-rounded,'SF Pro Rounded','Segoe UI Variable Text','Segoe UI',Roboto,system-ui,sans-serif;--sans:var(--mono);
 }
 html{background:var(--bg);scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -70,11 +60,6 @@ nav{font-family:var(--mono);font-size:.8em;letter-spacing:.04em;color:var(--ink-
 .toc a{color:var(--brass);text-decoration:none}
 .toc a:hover{text-decoration:underline}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:.85em;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:.4em 1.4em;justify-content:space-between}
-button.ci{
-  cursor:pointer;position:fixed;right:10px;font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--face-raised);border:1px solid var(--line);border-radius:2px;padding:4px 8px;z-index:100;
-}
-button.ci:hover{border-color:var(--ink-dim)}
-#contrast{top:10px}#invmode{top:40px}
 
 /* Spine timeline */
 main{position:relative;margin-top:2.4em;padding-left:1.8em}
@@ -125,13 +110,11 @@ h2{
 .coda .lede{font-size:.92em}
 
 figure.dg{margin:1.4em 0}figure.dg div{overflow-x:auto;text-align:center}figure.dg svg{display:inline-block;max-width:100%;height:auto}
-html.inverted figure.dg{filter:invert(.93) hue-rotate(180deg)}
 figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-top:.6em}
 .callout{background:var(--face);border:1px solid var(--line);border-left:4px solid var(--brass);padding:1em;margin:1.4em 0;border-radius:2px}
 .callout-alert{border-left-color:var(--alert)}
 .callout h4{font-family:var(--mono);margin:0 0 .5em;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 
-@media screen and (max-width:1080px){button.ci{position:static;display:inline-block;margin:0 .5em .8em 0}}
 @media (max-width:560px){
   .line{flex-wrap:wrap;gap:.15rem .6rem}
   .nm{flex-basis:100%}
@@ -143,6 +126,20 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
   .line{transition:none}
   .line:hover .arrow{transform:none}
 }
+/* Same look as the home page */
+h1 span{letter-spacing:0!important;font-size:.5em}
+h1 .dot,h1 i{display:none}
+body{font-size:18px;max-width:920px}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);letter-spacing:-.03em;line-height:1.05;text-transform:none}
+h2,.post h2{font-size:26px;font-weight:800;letter-spacing:-.02em;text-transform:none}
+nav,.step,.post .date,figcaption,.tag-pill,.toc,.callout h4{letter-spacing:0;text-transform:none;font-size:16px}
+nav{font-weight:650}
+.nm{text-decoration:underline;text-underline-offset:3px}
+.nm,.ds,.lede,.post .dek,footer{font-size:17px}
+.post{border:0!important;background:#fff;border-radius:26px;padding:26px}
+.callout{border:0;border-radius:26px;padding:26px}
+div.line .nm{text-decoration:none}
+figure.dg div{background:#fff;border-radius:26px;padding:18px}
 </style>
 <script type="application/ld+json">
 {
@@ -214,8 +211,6 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
 </script>
 </head>
 <body>
-<button class="ci" id="contrast" type="button">Contrast</button>
-<button class="ci" id="invmode" type="button">Invert</button>
 
 <div class="wrap">
 
@@ -223,7 +218,7 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
 
   <header>
     <p class="st">2026-06-23 &middot; a map of the repos</p>
-    <h1>the work<i class="dot">&middot;</i>in order<span>by what it does</span></h1>
+    <h1>The work, in order</h1>
     <p class="premise">
       About two dozen repos, almost all of them small radio and networking projects on cheap microcontrollers.
       <b>Most of it is firmware for the ESP32 family.</b> This page groups them by what they do: a phone system, tools that listen to radio traffic, tools that transmit, private and resilient comms, and the supporting pieces. Most of these run in daily use.
@@ -263,8 +258,8 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
         <span class="nm">+ dashboard</span><span class="ds">decodes, charts and stores BCD325P2 telemetry.</span><span class="arrow">&rarr;</span></a>
       <a class="line" href="https://github.com/GlomarGadaffi/p25-trunk-logger">
         <span class="nm">p25-trunk-logger</span><span class="ds">logs a P25 trunked control channel and generates trunk-recorder configs.</span><span class="arrow">&rarr;</span></a>
-      <a class="line" href="https://github.com/GlomarGadaffi/meshtap">
-        <span class="nm">meshtap</span><span class="ds">passive Meshtastic capture, sent to BigQuery over cellular MQTT.</span><span class="arrow">&rarr;</span></a>
+      <div class="line">
+        <span class="nm">meshtap</span><span class="ds">passive Meshtastic capture, sent to BigQuery over cellular MQTT.</span></div>
     </section>
 
     <section class="movement" id="poke">
@@ -415,7 +410,7 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
         </div>
         <figcaption>Figure: Reference architecture for the Glomar research stack: edge telemetry &rarr; bounded, synthetic correlation models &rarr; BigQuery datasets &rarr; natural-language analysis. Not an operational collection pipeline.</figcaption>
         <p style="font-size:.82em;color:var(--ink-dim);margin:.6em 0 1.2em;line-height:1.45;text-align:left">
-          <em>Salience model legend:</em> The illustrative score \(S(t) = w_t \cdot T_d + w_a \cdot A_p + w_m \cdot M_v\) combines time-decay (\(T_d\)), anomaly persistence (\(A_p\)), and movement/visibility (\(M_v\)) signals; weights are scenario-specific and intentionally illustrative rather than operational parameters.
+          <em>Salience model legend:</em> The illustrative score S(t) = w<sub>t</sub>T<sub>d</sub> + w<sub>a</sub>A<sub>p</sub> + w<sub>m</sub>M<sub>v</sub> combines time-decay (T<sub>d</sub>), anomaly persistence (A<sub>p</sub>), and movement/visibility (M<sub>v</sub>) signals; weights are scenario-specific and intentionally illustrative rather than operational parameters.
         </p>
       </figure>
 
@@ -447,15 +442,5 @@ figcaption{font-family:var(--mono);font-size:.75em;color:var(--ink-dim);margin-t
 
 </div>
 
-<script>
-(function(){
- var h=document.documentElement;
- function load(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
- function save(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
- [["contrast","pd-contrast"],["inverted","pd-inverted"]].forEach(function(p){if(load(p[1]))h.classList.add(p[0])});
- document.getElementById("contrast").onclick=function(){save("pd-contrast",h.classList.toggle("contrast"))};
- document.getElementById("invmode").onclick=function(){save("pd-inverted",h.classList.toggle("inverted"))};
-})();
-</script>
 </body>
 </html>
