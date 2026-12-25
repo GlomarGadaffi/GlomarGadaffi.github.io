@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>notes · glomar</title>
 <meta name="description" content="Occasional writing about small radios and what they get up to.">
 <meta property="og:title" content="glomar · notes">
@@ -14,19 +14,9 @@
 <meta property="og:site_name" content="glomar">
 <meta property="og:type" content="website">
 <style>
-/* Layout and type borrowed from the Switchboard design system; the palette stays plain. */
 :root{
-  --bg:#fefefe;--face:#f4f4f4;--face-raised:#f0f0f0;--ink:#454545;--ink-dim:#777;--brass:#07a;--brass-hi:#07a;--brass-lo:#999;--line:#ddd;--alert:#c0392b;--ringing:#941352;
-  --mono:ui-monospace,"SF Mono","Cascadia Code","Consolas","Liberation Mono",monospace;--sans:"Open Sans",Arial,sans-serif;
-}
-html.inverted{
-  --bg:#000;--face:#111;--face-raised:#000;--ink:#d9d9d9;--ink-dim:#999;--brass:#00a2e7;--brass-hi:#00a2e7;--brass-lo:#555;--line:#333;--alert:#d24637;--ringing:#ca1a70;
-}
-html.contrast{
-  --ink:#050505;--ink-dim:#333;--brass:#03f;--brass-hi:#03f;--line:#bbb;--alert:#800;
-}
-html.inverted.contrast{
-  --ink:#fff;--ink-dim:#ccc;--brass:#44c7ff;--brass-hi:#44c7ff;--line:#666;--alert:#db695d;
+  --bg:#cfe3ef;--face:#fff;--face-raised:#fff;--ink:#152238;--ink-dim:#4b5b72;--brass:#152238;--brass-hi:#152238;--brass-lo:#4b5b72;--line:#b4c9d7;--alert:#a32113;--ringing:#152238;
+  --mono:ui-rounded,'SF Pro Rounded','Segoe UI Variable Text','Segoe UI',Roboto,system-ui,sans-serif;--sans:var(--mono);
 }
 html{background:var(--bg)}
 body{
@@ -42,11 +32,6 @@ p.st{margin-top:0;color:var(--ink-dim);font-style:italic}
 nav a{white-space:nowrap}
 nav{font-family:var(--mono);font-size:.8em;letter-spacing:.04em;color:var(--ink-dim);margin-bottom:1.5em}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:.85em;color:var(--ink-dim);display:flex;flex-wrap:wrap;gap:.4em 1.4em;justify-content:space-between}
-button.ci{
-  cursor:pointer;position:fixed;right:10px;font-family:var(--mono);font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--face-raised);border:1px solid var(--line);border-radius:2px;padding:4px 8px;z-index:100;
-}
-button.ci:hover{border-color:var(--ink-dim)}
-#contrast{top:10px}#invmode{top:40px}
 
 .posts{list-style:none;margin:1.8em 0;padding:0}
 .post{padding:1.4em 0;border-bottom:1px solid var(--line)}
@@ -61,23 +46,34 @@ button.ci:hover{border-color:var(--ink-dim)}
 .post h2 a:hover{color:var(--brass)}
 .post .dek{color:var(--ink-dim);font-size:.92em;margin:.45em 0 0;max-width:62ch;line-height:1.5}
 
-@media screen and (max-width:1080px){button.ci{position:static;display:inline-block;margin:0 .5em .8em 0}}
 @media screen and (max-width:500px){
   h1{font-size:1.5em;letter-spacing:.08em}
   h1 span{display:block;margin:.3em 0 0}
 }
+/* Same look as the home page */
+h1 span{letter-spacing:0!important;font-size:.5em}
+h1 .dot,h1 i{display:none}
+body{font-size:18px;max-width:920px}
+h1{font-weight:800;font-size:clamp(32px,6vw,52px);letter-spacing:-.03em;line-height:1.05;text-transform:none}
+h2,.post h2{font-size:26px;font-weight:800;letter-spacing:-.02em;text-transform:none}
+nav,.step,.post .date,figcaption,.tag-pill,.toc,.callout h4{letter-spacing:0;text-transform:none;font-size:16px}
+nav{font-weight:650}
+.nm{text-decoration:underline;text-underline-offset:3px}
+.nm,.ds,.lede,.post .dek,footer{font-size:17px}
+.post{border:0!important;background:#fff;border-radius:26px;padding:26px}
+.callout{border:0;border-radius:26px;padding:26px}
+div.line .nm{text-decoration:none}
+figure.dg div{background:#fff;border-radius:26px;padding:18px}
 </style>
 </head>
 <body>
-<button class="ci" id="contrast" type="button">Contrast</button>
-<button class="ci" id="invmode" type="button">Invert</button>
 
 <div class="wrap">
 
   <nav><a href="../">&larr; Glomar</a> &middot; <a href="https://github.com/GlomarGadaffi">GitHub</a></nav>
 
   <header>
-    <h1>glomar<i class="dot">&middot;</i>field notes<span>dispatch</span></h1>
+    <h1>Field notes</h1>
     <p class="st">Occasional writing about small radios and what they get up to. Sparse on purpose. I'd rather ship than blog.</p>
   </header>
 
@@ -98,15 +94,5 @@ button.ci:hover{border-color:var(--ink-dim)}
 
 </div>
 
-<script>
-(function(){
- var h=document.documentElement;
- function load(k){try{return localStorage.getItem(k)==="1"}catch(e){return false}}
- function save(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
- [["contrast","pd-contrast"],["inverted","pd-inverted"]].forEach(function(p){if(load(p[1]))h.classList.add(p[0])});
- document.getElementById("contrast").onclick=function(){save("pd-contrast",h.classList.toggle("contrast"))};
- document.getElementById("invmode").onclick=function(){save("pd-inverted",h.classList.toggle("inverted"))};
-})();
-</script>
 </body>
 </html>
